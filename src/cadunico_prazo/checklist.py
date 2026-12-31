@@ -1,7 +1,7 @@
 """CRAS document checklist generator, by family composition.
 
 The mandatory documents come from Portaria MC nº 810/2022 as restated
-in the official MDS sources (IN Conjunta nº 2/2026, Anexo I, item 9,
+in the official MDS sources (IN Conjunta nº 2/2026, Anexo I, item 10,
 and the MDS FAQ, question 75). Items that are merely helpful — never
 mandatory — are kept in a separate list and labelled as such, so the
 checklist never invents a requirement.
@@ -102,7 +102,12 @@ def build_checklist(children: int = 0, elderly: int = 0,
         )
         c.notes.append(
             "Para famílias unipessoais que recebem Bolsa Família ou "
-            "BPC, a regra prevê entrevista em casa, com exceções "
+            "BPC e estão na Revisão 2026: até 30 de junho de 2027, a "
+            "atualização pode ser feita no posto de atendimento, sem "
+            "esperar entrevista em casa (Portaria MDS nº 1.199/2026; "
+            "IN Conjunta nº 2/2026, Anexo I, itens 4.5 e 4.19, edição "
+            "de agosto/2026). A entrevista em casa volta a ser "
+            "obrigatória a partir de 1º de julho de 2027, com exceções "
             "(área de violência, local de difícil acesso, calamidade, "
             "família indígena ou quilombola, situação de rua, entre "
             "outras). Pergunte no CRAS como fica no seu caso."

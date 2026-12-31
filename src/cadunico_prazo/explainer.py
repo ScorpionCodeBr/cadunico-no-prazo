@@ -12,9 +12,10 @@ CONCEPTS: dict[str, str] = {
         "que está no seu cadastro com outras bases de dados oficiais. "
         "Se aparece uma diferença — por exemplo, quem mora na casa ou "
         "a renda da família — a família é chamada para corrigir o "
-        "cadastro. Na Averiguação de 2026, os grupos de famílias foram "
-        "definidos ao longo do ano, e o prazo de cada família é o da "
-        "sua convocação."
+        "cadastro. Na Averiguação de 2026, há um público único de "
+        "famílias sem benefício, escolhidas por sinais de divergência "
+        "no cadastro — e não pelo mês da última atualização; o prazo "
+        "de cada família é o da sua convocação."
     ),
     "revisao": (
         "REVISÃO CADASTRAL — É a chamada de quem está com o cadastro "
@@ -26,10 +27,12 @@ CONCEPTS: dict[str, str] = {
     "bloqueio": (
         "BLOQUEIO — O pagamento do Bolsa Família fica RETIDO, mas o "
         "benefício continua existindo. No processo de qualificação, o "
-        "bloqueio dura até dois meses: se a família atualizar o "
+        "bloqueio dura até três meses: se a família atualizar o "
         "cadastro nesse período, o pagamento é liberado, inclusive os "
-        "valores retidos, conforme a regra do programa. Bloqueio NÃO é "
-        "o fim do benefício."
+        "valores retidos, conforme a regra do programa; sem "
+        "regularização, o benefício é cancelado (IN Conjunta "
+        "nº 2/2026, Anexo I, item 5.2.1). Bloqueio NÃO é o fim do "
+        "benefício."
     ),
     "suspensao": (
         "SUSPENSÃO — É um passo além do bloqueio, previsto nas regras "

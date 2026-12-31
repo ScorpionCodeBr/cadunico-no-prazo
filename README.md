@@ -12,7 +12,7 @@ In Brazil's 2026 Cadastral Qualification Action, the Ministry of Social Developm
 
 ## Honesty first
 
-- The dates come from **Table 4 of Annex I of MDS Joint Normative Instruction nº 2/2026** and from the official MDS FAQ (gov.br), verified on **2026-12-31**. Every deadline is shown with its source.
+- The dates come from **Table 7 of Annex I of MDS Joint Normative Instruction nº 2/2026 (August/2026 edition)** and from the official MDS FAQ (gov.br), verified on **2026-12-31**. Every deadline is shown with its source.
 - Where the official rule is a **range** (Público 1 exclusion) or **may change** (2027 dates marked "**" in the official table), the program shows exactly that — **no date is invented**.
 - For the **Cadastral Cross-Checking (Averiguação)**, there is no official table by month of last update: the program **refuses** to compute an exact date and explains why.
 - The program **does not access your registry**, sees nobody's data and **updates nothing**. It does not replace the official summons, the Cadastro Único app, the 121 hotline or the CRAS office.

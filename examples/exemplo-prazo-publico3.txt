@@ -1,20 +1,20 @@
 Sua família está na Revisão Cadastral 2026 (Público 3). Veja os prazos abaixo — cada um com a regra oficial de onde ele saiu.
 Público: 3
 
-- Atualize até esta data para evitar o BLOQUEIO do Bolsa Família: 11/06/2026
+- Atualize até esta data para evitar o BLOQUEIO do Bolsa Família: 10/09/2026
   Regra: Sua família está no Público 3 da Revisão Cadastral 2026, definido pelo mês da última atualização (janeiro de 2024).
-  Fonte: Instrução Normativa Conjunta SAGICAD/SENARC/SNAS/SNBA/MDS nº 2, de 30/01/2026, Anexo I (edição de março/2026), Quadros 1 e 4 — gov.br/MDS
+  Fonte: Instrução Normativa Conjunta SAGICAD/SENARC/SNAS/SNBA/MDS nº 2, de 30/01/2026, Anexo I (edição de agosto/2026), Quadros 2, 6 e 7 — gov.br/MDS
 
-- Atualize até esta data para evitar o CANCELAMENTO do Bolsa Família e da Tarifa Social: 06/08/2026
+- Atualize até esta data para evitar o CANCELAMENTO do Bolsa Família e da Tarifa Social: 10/12/2026
   Regra: Se o cadastro continuar sem atualização depois do bloqueio, o benefício é cancelado.
-  Fonte: Instrução Normativa Conjunta SAGICAD/SENARC/SNAS/SNBA/MDS nº 2, de 30/01/2026, Anexo I (edição de março/2026), Quadros 1 e 4 — gov.br/MDS
+  Fonte: Instrução Normativa Conjunta SAGICAD/SENARC/SNAS/SNBA/MDS nº 2, de 30/01/2026, Anexo I (edição de agosto/2026), Quadros 2, 6 e 7 — gov.br/MDS
 
 - Exclusão do Cadastro Único: janeiro de 2028
   Regra: Sem atualização, o cadastro é excluído no mês em que completa 48 meses desatualizado. No quadro oficial, a entrada deste público é: 'janeiro de 2028'.
-  Fonte: Portaria MC nº 810/2022, art. 27, e Instrução Normativa Conjunta nº 2/2026, Anexo I, item 4.8 (exclusão lógica aos 48 meses sem atualização) — gov.br/MDS
+  Fonte: Portaria MC nº 810/2022, art. 27, e Instrução Normativa Conjunta nº 2/2026, Anexo I, item 4.16 (exclusão lógica aos 48 meses sem atualização) — gov.br/MDS
 
 ATENÇÃO: Vale como regularização qualquer atualização feita a partir de 12/01/2026.
 
-ATENÇÃO: Bloqueio não é cancelamento: no bloqueio, o pagamento fica retido por até dois meses e é liberado depois da regularização (MDS, Perguntas Frequentes da Ação de Qualificação Cadastral de 2026).
+ATENÇÃO: Bloqueio não é cancelamento: no bloqueio, o pagamento fica retido por até três meses e depois o benefício é cancelado se o cadastro continuar sem regularização (IN Conjunta nº 2/2026, Anexo I, item 5.2.1, edição de agosto/2026).
 
 Regras consultadas em: 2026-12-31. Este programa não acessa o seu cadastro e não substitui a convocação oficial nem o atendimento no CRAS.

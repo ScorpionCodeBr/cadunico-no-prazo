@@ -12,7 +12,7 @@ En la Acción de Calificación Catastral de 2026, el Ministerio de Desarrollo So
 
 ## Honestidad primero
 
-- Las fechas vienen del **Cuadro 4 del Anexo I de la Instrucción Normativa Conjunta MDS nº 2/2026** y de las Preguntas Frecuentes oficiales del MDS (gov.br), verificadas el **31/12/2026**. Cada plazo aparece con su fuente.
+- Las fechas vienen del **Cuadro 7 del Anexo I de la Instrucción Normativa Conjunta MDS nº 2/2026 (edición de agosto/2026)** y de las Preguntas Frecuentes oficiales del MDS (gov.br), verificadas el **31/12/2026**. Cada plazo aparece con su fuente.
 - Donde la regla oficial es un **intervalo** (exclusión del Público 1) o **puede cambiar** (fechas de 2027 marcadas con "**" en el cuadro oficial), el programa muestra exactamente eso — **ninguna fecha es inventada**.
 - Para la **Averiguación Catastral**, no existe un cuadro oficial por mes de actualización: el programa **se niega** a calcular una fecha exacta y explica el porqué.
 - El programa **no accede a su registro**, no ve datos de nadie y **no actualiza** nada. No sustituye la convocatoria oficial, la aplicación Cadastro Único, el teléfono 121 ni el CRAS.

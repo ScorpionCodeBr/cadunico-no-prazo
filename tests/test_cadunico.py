@@ -1,7 +1,7 @@
 """Tests for CadÚnico no Prazo.
 
-The REV26 deadline expectations are the official Quadro 4 of IN
-Conjunta nº 2/2026 (Anexo I), as republished in the MDS FAQ on gov.br.
+The REV26 deadline expectations are the official Quadro 7 of IN
+Conjunta nº 2/2026 (Anexo I, August/2026 edition) on gov.br/MDS.
 """
 
 from datetime import date
@@ -39,8 +39,8 @@ def test_add_months_to_date_leap_year_clamping():
 def test_publico1_boundary_november_2023():
     r = calculate(2023, 11, beneficiary=True)
     assert r.status == "rev26" and r.publico == 1
-    assert r.steps[0].when == "09/04/2026"
-    assert r.steps[1].when == "11/06/2026"
+    assert r.steps[0].when == "09/07/2026"
+    assert r.steps[1].when == "08/10/2026"
 
 
 def test_publico1_much_older_update_same_cohort():
@@ -51,8 +51,8 @@ def test_publico1_much_older_update_same_cohort():
 def test_publico2_december_2023():
     r = calculate(2023, 12, beneficiary=True)
     assert r.publico == 2
-    assert r.steps[0].when == "07/05/2026"
-    assert r.steps[1].when == "09/07/2026"
+    assert r.steps[0].when == "06/08/2026"
+    assert r.steps[1].when == "12/11/2026"
 
 
 @pytest.mark.parametrize("year,month,publico", [
@@ -67,8 +67,8 @@ def test_monthly_cohorts(year, month, publico):
 def test_last_cohort_january_2025_deadlines():
     r = calculate(2025, 1, beneficiary=True)
     assert r.publico == 15
-    assert r.steps[0].when == "08/04/2027"
-    assert r.steps[1].when == "11/06/2027"
+    assert r.steps[0].when == "10/06/2027"
+    assert r.steps[1].when == "09/09/2027"
     # Official "**" flag: 2027 dates may change.
     assert any("**" in w for w in r.warnings)
 
@@ -80,12 +80,17 @@ def test_february_2025_beneficiary_not_called():
     assert "fevereiro de 2027" in r.steps[0].when
 
 
-def test_cohort_table_matches_official_quadro4():
+def test_cohort_table_matches_official_quadro7_august():
     by_month = {c.month: c for c in REV26_COHORTS if c.month}
-    assert by_month[(2024, 7)].block_deadline == "08/10/2026"
-    assert by_month[(2024, 7)].cancel_deadline == "10/12/2026"
-    assert by_month[(2024, 9)].block_deadline == "10/12/2026"
-    assert by_month[(2024, 10)].cancel_deadline == "11/03/2027"
+    assert by_month[(2024, 7)].block_deadline == "10/12/2026"
+    assert by_month[(2024, 7)].cancel_deadline == "11/03/2027"
+    assert by_month[(2024, 9)].block_deadline == "11/02/2027"
+    assert by_month[(2024, 10)].cancel_deadline == "10/06/2027"
+    # August edition: Público 7's block date has no "**", its cancel
+    # date does; Público 6 has no "**" at all.
+    assert by_month[(2024, 5)].block_may_change is False
+    assert by_month[(2024, 5)].cancel_may_change is True
+    assert by_month[(2024, 4)].may_change is False
 
 
 def test_every_step_carries_rule_and_source():
@@ -103,9 +108,10 @@ def test_exclusion_is_48_month_month():
 
 def test_publico1_exclusion_window_floor():
     # A family last updated in 2022 completes 48 months before the
-    # official exclusion window opens (November/2026).
+    # official exclusion window opens (March/2027 in the August
+    # edition of Quadro 7).
     r = calculate(2022, 6, beneficiary=True)
-    assert r.steps[2].when == "novembro de 2026"
+    assert r.steps[2].when == "março de 2027"
 
 
 # ---------- non-beneficiaries: Público 16 ----------
@@ -135,6 +141,10 @@ def test_averiguacao_refuses_precise_date():
     assert r.status == "unknown_cohort"
     assert r.steps == []
     assert "Não é possível calcular uma data exata" in r.summary
+    # The August edition defines a single AVE26 público; its only
+    # official date (exclusion, Quadro 6) appears as conditional
+    # guidance, never as a computed step.
+    assert any("12/08/2027" in w for w in r.warnings)
 
 
 def test_invalid_month_rejected():
@@ -217,7 +227,7 @@ def test_cli_prazo(capsys):
     assert main(["prazo", "--ultima-atualizacao", "01/2024",
                  "--beneficiario"]) == 0
     out = capsys.readouterr().out
-    assert "Público 3" in out and "11/06/2026" in out
+    assert "Público 3" in out and "10/09/2026" in out
 
 
 def test_cli_prazo_json(capsys):

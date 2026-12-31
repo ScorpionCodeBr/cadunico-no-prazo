@@ -16,6 +16,8 @@ from dataclasses import dataclass, field
 
 from .dates_util import add_months, months_between
 from .rules import (
+    AVE26_EXCLUSION_DEADLINE,
+    AVE26_REGULARISATION_FROM,
     PUBLICO_16_WINDOW,
     REGULARISATION_FROM,
     REV26_COHORTS,
@@ -83,18 +85,32 @@ def calculate(last_year: int, last_month: int, beneficiary: bool,
             summary=(
                 "Não é possível calcular uma data exata para a Averiguação "
                 "Cadastral 2026 só com o mês da última atualização. Na "
-                "própria norma que criou a ação, os grupos de famílias da "
-                "Averiguação seriam definidos e divulgados ao longo de "
-                "2026, e o prazo da sua família é o que está na convocação "
-                "que ela recebeu (mensagem no aplicativo do Cadastro "
-                "Único, carta ou aviso do CRAS). Não aceite um prazo "
-                "calculado por fora: confira a convocação ou ligue 121."
+                "edição de agosto/2026 da norma, a Averiguação tem um "
+                "público único (Público 1), formado por famílias SEM "
+                "benefício escolhidas por sinais de divergência no "
+                "cadastro (quem mora na casa ou pessoas excluídas após o "
+                "cruzamento de renda do CNIS) — e não pelo mês da última "
+                "atualização. Por isso o prazo da sua família é o que "
+                "está na convocação que ela recebeu (mensagem no "
+                "aplicativo do Cadastro Único, carta ou aviso do CRAS). "
+                "Não aceite um prazo calculado por fora: confira a "
+                "convocação ou ligue 121."
             ),
             warnings=[
+                "Se a sua família foi chamada para o Público 1 da "
+                "Averiguação 2026, o quadro oficial (Quadro 6) traz UMA "
+                f"data: regularizar até {AVE26_EXCLUSION_DEADLINE} para "
+                "evitar a exclusão do cadastro. Para esse público NÃO "
+                "há bloqueio nem cancelamento de benefício. Vale como "
+                "regularização a atualização feita a partir de "
+                f"{AVE26_REGULARISATION_FROM}.",
                 "A Averiguação confere diferenças entre o cadastro e "
                 "outras bases do governo (por exemplo, quem mora na casa "
-                "ou a renda). Regularizar pode exigir entrevista, e para "
-                "algumas famílias, entrevista em casa.",
+                "ou a renda). Para regularizar na Averiguação, a regra "
+                "exige entrevista em casa para todas as famílias, com "
+                "exceções (área de violência, local de difícil acesso, "
+                "calamidade, família indígena ou quilombola, situação "
+                "de rua, entre outras).",
             ],
         )
 
@@ -102,8 +118,8 @@ def calculate(last_year: int, last_month: int, beneficiary: bool,
         cohort = _cohort_for(last_year, last_month)
         if cohort is not None:
             ey, em = _exclusion_month(last_year, last_month)
-            if cohort.publico == 1 and (ey, em) < (2026, 11):
-                ey, em = (2026, 11)  # official window starts Nov/2026
+            if cohort.publico == 1 and (ey, em) < (2027, 3):
+                ey, em = (2027, 3)  # official window starts March/2027
             steps = [
                 Step(
                     "Atualize até esta data para evitar o BLOQUEIO do "
@@ -136,16 +152,18 @@ def calculate(last_year: int, last_month: int, beneficiary: bool,
                 "Vale como regularização qualquer atualização feita a "
                 f"partir de {REGULARISATION_FROM}.",
                 "Bloqueio não é cancelamento: no bloqueio, o pagamento "
-                "fica retido por até dois meses e é liberado depois da "
-                "regularização (MDS, Perguntas Frequentes da Ação de "
-                "Qualificação Cadastral de 2026).",
+                "fica retido por até três meses e depois o benefício é "
+                "cancelado se o cadastro continuar sem regularização "
+                "(IN Conjunta nº 2/2026, Anexo I, item 5.2.1, edição de "
+                "agosto/2026).",
             ]
             if cohort.may_change:
                 warnings.append(
-                    "ATENÇÃO: no quadro oficial, esta data está marcada "
-                    "com '**': ela pode mudar no fim de 2026, conforme o "
-                    "calendário operacional de 2027. Confira a convocação "
-                    "da sua família antes de confiar só nesta data."
+                    "ATENÇÃO: no quadro oficial, uma ou mais datas "
+                    "deste público estão marcadas com '**': elas podem "
+                    "mudar no fim de 2026, conforme o calendário "
+                    "operacional de 2027. Confira a convocação da sua "
+                    "família antes de confiar só nesta data."
                 )
             return Result(
                 status="rev26",
@@ -220,7 +238,7 @@ def calculate(last_year: int, last_month: int, beneficiary: bool,
                     "A exclusão acontece no mês em que o cadastro "
                     "completa 48 meses sem atualização, dentro da janela "
                     "oficial de janeiro de 2027 a dezembro de 2027 do "
-                    "Quadro 4. O mês exato depende da data da última "
+                    "Quadro 7. O mês exato depende da data da última "
                     "atualização da sua família.",
                     SOURCE_IN2 + "; " + SOURCE_48_MONTHS,
                 ),

@@ -12,7 +12,7 @@ O **CadÚnico no Prazo** transforma as regras públicas oficiais em respostas di
 
 ## Honestidade primeiro
 
-- As datas vêm do **Quadro 4 do Anexo I da Instrução Normativa Conjunta MDS nº 2/2026** e das Perguntas Frequentes oficiais do MDS (gov.br), verificadas em **31/12/2026**. Cada prazo aparece com a sua fonte.
+- As datas vêm do **Quadro 7 do Anexo I da Instrução Normativa Conjunta MDS nº 2/2026 (edição de agosto/2026)** e das Perguntas Frequentes oficiais do MDS (gov.br), verificadas em **31/12/2026**. Cada prazo aparece com a sua fonte.
 - Onde a regra oficial é um **intervalo** (exclusão do Público 1) ou **pode mudar** (datas de 2027 marcadas com "**" no quadro oficial), o programa mostra exatamente isso — **nenhuma data é inventada**.
 - Para a **Averiguação Cadastral**, não existe tabela oficial por mês de atualização: o programa **se recusa** a calcular uma data exata e explica o porquê.
 - O programa **não acessa o seu cadastro**, não vê dados de ninguém e **não atualiza** nada. Ele não substitui a convocação oficial, o aplicativo Cadastro Único, o Disque 121 nem o CRAS.
