@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cadunico-no-prazo"
+version = "0.1.0"
+description = "Offline CadÚnico deadline calculator (Revisão Cadastral 2026 cohorts) and CRAS document checklist, built only from verified public MDS rules."
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+requires-python = ">=3.10"
+
+[project.scripts]
+cadunico-no-prazo = "cadunico_prazo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

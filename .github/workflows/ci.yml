@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: pip install pytest
+      - name: Run unit tests
+        run: python -m pytest tests/ -q
+      - name: Smoke-test the CLI
+        run: |
+          PYTHONPATH=src python -m cadunico_prazo prazo --ultima-atualizacao 01/2024 --beneficiario > /dev/null
+          PYTHONPATH=src python -m cadunico_prazo prazo --ultima-atualizacao 12/2023 > /dev/null
+          PYTHONPATH=src python -m cadunico_prazo prazo --ultima-atualizacao 03/2024 --beneficiario --processo averiguacao > /dev/null
+          PYTHONPATH=src python -m cadunico_prazo documentos --criancas 2 --idosos 1 > /dev/null
+          PYTHONPATH=src python -m cadunico_prazo explicar > /dev/null
