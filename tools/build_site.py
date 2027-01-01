@@ -74,6 +74,9 @@ CALC_UI = {
         informal="Há trabalho informal na família",
         indigenous="Família indígena ou quilombola", street="Família em situação de rua",
         docs_button="Montar a lista", stamp="Regras em",
+        print_heading="Resumo de uma página para imprimir ou salvar em PDF",
+        print_hint="Depois de calcular os prazos e montar a lista, use o botão abaixo: o resumo sai em uma página só, com prazos, regra e fonte de cada data e os documentos separados em obrigatórios e úteis.",
+        print_button="Imprimir / salvar o resumo (uma página)",
     ),
     "en": dict(
         heading="Calculator in the browser (no server, nothing leaves the device)",
@@ -89,6 +92,9 @@ CALC_UI = {
         informal="There is informal work in the family",
         indigenous="Indigenous or quilombola family", street="Family in a street situation",
         docs_button="Build the checklist", stamp="Rules as of",
+        print_heading="One-page summary to print or save as PDF",
+        print_hint="After computing the deadlines and building the checklist, use the button below: the summary prints on a single page, with each deadline's rule and source and the documents separated into mandatory and helpful.",
+        print_button="Print / save the summary (one page)",
     ),
     "es": dict(
         heading="Calculadora en el navegador (sin servidor, nada sale del aparato)",
@@ -104,6 +110,9 @@ CALC_UI = {
         informal="Hay trabajo informal en la familia",
         indigenous="Familia indígena o quilombola", street="Familia en situación de calle",
         docs_button="Armar la lista", stamp="Reglas al",
+        print_heading="Resumen de una página para imprimir o guardar en PDF",
+        print_hint="Después de calcular los plazos y armar la lista, use el botón de abajo: el resumen sale en una sola página, con la regla y la fuente de cada fecha y los documentos separados en obligatorios y útiles.",
+        print_button="Imprimir / guardar el resumen (una página)",
     ),
 }
 
@@ -139,6 +148,12 @@ def calculator_section(key):
 <button type="submit">{u['docs_button']}</button>
 </form>
 <div id="docs-result" aria-live="polite"></div>
+<div class="print-summary" id="print-summary">
+<h3>{u['print_heading']}</h3>
+<p>{u['print_hint']}</p>
+<div id="print-text" class="print-text"></div>
+<button type="button" id="print-button">{u['print_button']}</button>
+</div>
 </section>
 <script id="cad-data" type="application/json">{json.dumps(calculator_data(), ensure_ascii=False)}</script>
 <script src="../assets/calculator.js" defer></script>

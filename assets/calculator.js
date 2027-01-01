@@ -50,7 +50,10 @@ pt: {
   notCalledWarn: "Se a família passar a receber Bolsa Família, BPC ou Tarifa Social, ela pode ser chamada em uma próxima revisão.",
   ruleLabel: "Regra", sourceLabel: "Fonte", warnLabel: "ATENÇÃO",
   mandatoryTitle: "DOCUMENTOS OBRIGATÓRIOS", helpfulTitle: "NÃO É OBRIGATÓRIO, MAS AJUDA", notesTitle: "OBSERVAÇÕES",
-  freeNote: "A atualização é GRATUITA e feita com um entrevistador, no CRAS ou no posto do Cadastro Único da sua cidade. Ninguém pode cobrar taxa para agendar ou atualizar."
+  freeNote: "A atualização é GRATUITA e feita com um entrevistador, no CRAS ou no posto do Cadastro Único da sua cidade. Ninguém pode cobrar taxa para agendar ou atualizar.",
+  printTitle: "RESUMO DE UMA PÁGINA — LEVE AO CRAS",
+  printNoDeadline: "Prazos: calcule os prazos acima para incluir aqui as datas da sua família.",
+  printNoDocs: "Documentos: monte a lista de documentos acima para incluir aqui os documentos da sua família."
 },
 en: {
   monthOf: function (label) { return label; },
@@ -80,7 +83,10 @@ en: {
   notCalledWarn: "If the family starts receiving Bolsa Família, BPC or the Social Tariff, it may be called in a future review.",
   ruleLabel: "Rule", sourceLabel: "Source", warnLabel: "WARNING",
   mandatoryTitle: "MANDATORY DOCUMENTS", helpfulTitle: "NOT MANDATORY, BUT HELPFUL", notesTitle: "NOTES",
-  freeNote: "Updating is FREE and done with an interviewer, at the CRAS office or your city's Cadastro Único post. Nobody may charge a fee to book or update."
+  freeNote: "Updating is FREE and done with an interviewer, at the CRAS office or your city's Cadastro Único post. Nobody may charge a fee to book or update.",
+  printTitle: "ONE-PAGE SUMMARY — TAKE IT TO THE CRAS OFFICE",
+  printNoDeadline: "Deadlines: compute the deadlines above to include your family's dates here.",
+  printNoDocs: "Documents: build the document checklist above to include your family's documents here."
 },
 es: {
   monthOf: function (label) { return label; },
@@ -110,7 +116,10 @@ es: {
   notCalledWarn: "Si la familia pasa a recibir Bolsa Família, BPC o Tarifa Social, puede ser llamada en una próxima revisión.",
   ruleLabel: "Regla", sourceLabel: "Fuente", warnLabel: "ATENCIÓN",
   mandatoryTitle: "DOCUMENTOS OBLIGATORIOS", helpfulTitle: "NO ES OBLIGATORIO, PERO AYUDA", notesTitle: "OBSERVACIONES",
-  freeNote: "La actualización es GRATUITA y se hace con un entrevistador, en el CRAS o en el puesto del Cadastro Único de su ciudad. Nadie puede cobrar una tasa para agendar o actualizar."
+  freeNote: "La actualización es GRATUITA y se hace con un entrevistador, en el CRAS o en el puesto del Cadastro Único de su ciudad. Nadie puede cobrar una tasa para agendar o actualizar.",
+  printTitle: "RESUMEN DE UNA PÁGINA — LLÉVELO AL CRAS",
+  printNoDeadline: "Plazos: calcule los plazos arriba para incluir aquí las fechas de su familia.",
+  printNoDocs: "Documentos: arme la lista de documentos arriba para incluir aquí los documentos de su familia."
 }};
 
 var CHECKLIST = {
@@ -254,6 +263,40 @@ function buildChecklistWeb(input, lang) {
   return out;
 }
 
+
+function buildPrintSummary(r, c, lang, sourceDocs) {
+  var t = S[lang], lines = [t.printTitle, ""];
+  if (r) {
+    lines.push(r.summary);
+    r.steps.forEach(function (st) {
+      lines.push("", st.title + ": " + st.when,
+                 t.ruleLabel + ": " + st.rule,
+                 t.sourceLabel + ": " + st.source);
+    });
+    r.warnings.forEach(function (w) { lines.push("", t.warnLabel + ": " + w); });
+    lines.push("", "Rules as of / Regras em / Reglas al: " + r.rules_as_of);
+  } else {
+    lines.push(t.printNoDeadline);
+  }
+  if (c) {
+    lines.push("", t.mandatoryTitle);
+    c.mandatory.forEach(function (x) { lines.push("- " + x); });
+    if (c.helpful.length) {
+      lines.push("", t.helpfulTitle);
+      c.helpful.forEach(function (x) { lines.push("- " + x); });
+    }
+    if (c.notes.length) {
+      lines.push("", t.notesTitle);
+      c.notes.forEach(function (x) { lines.push("- " + x); });
+    }
+    lines.push("", t.sourceLabel + ": " + sourceDocs);
+  } else {
+    lines.push("", t.printNoDocs);
+  }
+  lines.push("", t.freeNote);
+  return lines.join("\n");
+}
+
 /* ---------- browser wiring (skipped under Node) ---------- */
 function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 function renderResult(el, r, lang) {
@@ -282,6 +325,14 @@ if (typeof document !== "undefined") {
     var DATA = JSON.parse(dataEl.textContent);
     var lang = document.documentElement.lang.indexOf("en") === 0 ? "en" :
                document.documentElement.lang.indexOf("es") === 0 ? "es" : "pt";
+    var lastDeadline = null, lastChecklist = null;
+    function updatePrint() {
+      var el = document.getElementById("print-text");
+      if (el) el.textContent = buildPrintSummary(lastDeadline, lastChecklist, lang, DATA.sourceDocs);
+    }
+    updatePrint();
+    var pbtn = document.getElementById("print-button");
+    if (pbtn) pbtn.addEventListener("click", function () { updatePrint(); window.print(); });
     var form = document.getElementById("calc-form");
     if (form) form.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -292,7 +343,9 @@ if (typeof document !== "undefined") {
         beneficiary: document.getElementById("calc-benef").checked,
         process: document.getElementById("calc-process").value
       }, DATA, lang);
+      lastDeadline = r;
       renderResult(document.getElementById("calc-result"), r, lang);
+      updatePrint();
     });
     var dform = document.getElementById("docs-form");
     if (dform) dform.addEventListener("submit", function (ev) {
@@ -306,12 +359,14 @@ if (typeof document !== "undefined") {
         informalWork: b("docs-informal"), indigenousOrQuilombola: b("docs-indigenous"),
         streetSituation: b("docs-street")
       }, lang);
+      lastChecklist = c;
       renderChecklist(document.getElementById("docs-result"), c, lang, DATA.sourceDocs);
+      updatePrint();
     });
   });
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { computeDeadline: computeDeadline, buildChecklistWeb: buildChecklistWeb, addMonths: addMonths };
+  module.exports = { computeDeadline: computeDeadline, buildChecklistWeb: buildChecklistWeb, addMonths: addMonths, buildPrintSummary: buildPrintSummary };
 }
 })();

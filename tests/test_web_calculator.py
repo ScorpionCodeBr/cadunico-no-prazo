@@ -22,7 +22,7 @@ const page = fs.readFileSync(process.argv[1 + 1], "utf8");
 const m = page.match(/<script id="cad-data" type="application\/json">([\s\S]*?)<\/script>/);
 if (!m) { console.error("no cad-data block"); process.exit(3); }
 const DATA = JSON.parse(m[1]);
-const { computeDeadline, buildChecklistWeb } = require(process.argv[3]);
+const { computeDeadline, buildChecklistWeb, buildPrintSummary } = require(process.argv[3]);
 const cases = [
   { year: 2024, month: 1, beneficiary: true, process: "revisao" },
   { year: 2023, month: 11, beneficiary: true, process: "revisao" },
@@ -40,7 +40,11 @@ const chk = buildChecklistWeb({ children: 2, elderly: 0, singleParent: false,
 const chkSingle = buildChecklistWeb({ children: 0, elderly: 0, singleParent: false,
   singlePerson: true, legalGuardian: false, disability: false,
   informalWork: false, indigenousOrQuilombola: false, streetSituation: false }, "pt");
-console.log(JSON.stringify({ results: out, chk, chkSingle, sourceDocs: DATA.sourceDocs }));
+const printFull = buildPrintSummary(out[0], chk, "pt", DATA.sourceDocs);
+const printEmpty = buildPrintSummary(null, null, "pt", DATA.sourceDocs);
+const printAve = buildPrintSummary(out[out.length - 1], null, "pt", DATA.sourceDocs);
+console.log(JSON.stringify({ results: out, chk, chkSingle, sourceDocs: DATA.sourceDocs,
+  printFull, printEmpty, printAve }));
 """
 
 
@@ -62,6 +66,8 @@ def built(tmp_path_factory):
 def test_page_has_static_calculator(built, lang):
     page = (built / lang / "index.html").read_text(encoding="utf-8")
     assert 'id="calc-form"' in page and 'id="docs-form"' in page
+    assert 'id="print-summary"' in page and 'id="print-text"' in page
+    assert 'id="print-button"' in page
     assert 'id="cad-data"' in page
     assert "../assets/calculator.js" in page
     assert "2026-12-31" in page  # rules-as-of stamp
@@ -120,3 +126,50 @@ def test_js_logic_matches_python(built):
     py_single = build_checklist(single_person=True)
     assert payload["chkSingle"]["mandatory"] == py_single.mandatory
     assert payload["chkSingle"]["notes"] == py_single.notes
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not available")
+def test_print_summary_one_page_contents(built):
+    from cadunico_prazo.calculator import calculate
+    from cadunico_prazo.checklist import build_checklist
+    script = built / "run_web_test.js"
+    script.write_text(NODE_SCRIPT, encoding="utf-8")
+    proc = subprocess.run(
+        ["node", str(script), str(built / "pt" / "index.html"),
+         str(built / "assets" / "calculator.js")],
+        capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    payload = json.loads(proc.stdout)
+    py = calculate(2024, 1, beneficiary=True, process="revisao")
+    chk = build_checklist(children=2, informal_work=True)
+    full = payload["printFull"]
+    # Every deadline in the summary carries its date, rule and source.
+    assert py.summary in full
+    for step in py.steps:
+        assert step.when in full and step.rule in full and step.source in full
+    for warning in py.warnings:
+        assert warning in full
+    assert py.rules_as_of in full  # "rules as of" stamp
+    # Mandatory and helpful documents stay in separate, ordered sections.
+    assert full.index("DOCUMENTOS OBRIGATÓRIOS") < full.index(
+        "NÃO É OBRIGATÓRIO, MAS AJUDA")
+    for item in chk.mandatory + chk.helpful + chk.notes:
+        assert item in full
+    assert chk.source in full
+    assert "GRATUITA" in full  # free-update note
+    # Nothing computed yet: placeholders only, and no date is invented.
+    empty = payload["printEmpty"]
+    assert "calcule os prazos acima" in empty
+    assert "monte a lista de documentos acima" in empty
+    assert not re.search(r"\d{2}/\d{2}/\d{4}", empty)
+    # Averiguação: the summary explains, but no step carries a date.
+    ave = payload["printAve"]
+    py_ave = calculate(2024, 3, beneficiary=True, process="averiguacao")
+    assert py_ave.summary in ave
+    assert "\nRegra: " not in ave
+
+
+def test_print_stylesheet_hides_everything_but_summary(built):
+    css = (built / "assets" / "style.css").read_text(encoding="utf-8")
+    assert "@page" in css and "@media print" in css
+    assert "#print-button" in css  # the button itself never prints

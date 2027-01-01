@@ -22,10 +22,10 @@ of official rules. Version stays **0.1.x** until the ruler is full.
 | D2 | CLI with plain-language and JSON output, 100% offline, stdlib only | done |
 | E1 | Trilingual documentation and site (PT/EN/ES) generated from sources | done |
 | E2 | Simple static web version of the calculator and checklist usable in the browser (no server) | done |
-| E3 | WhatsApp-style printable one-page summary (PDF-ready HTML) of the family's deadline and checklist | open |
+| E3 | WhatsApp-style printable one-page summary (PDF-ready HTML) of the family's deadline and checklist | done |
 | E4 | Update protocol: a documented, repeatable procedure to re-verify and refresh the rule tables when the MDS publishes a new edition of the normative instruction | open |
 
-**Current: 12 / 14 = 86% of v1.0.**
+**Current: 13 / 14 = 93% of v1.0.**
 
 ## Post-v1.0 (not counted in the ruler)
 
