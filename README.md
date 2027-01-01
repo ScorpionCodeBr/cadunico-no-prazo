@@ -19,6 +19,8 @@ In Brazil's 2026 Cadastral Qualification Action, the Ministry of Social Developm
 
 ## How to use
 
+**In the browser (no install, no server):** open the project site — the calculator and the CRAS checklist run entirely on your device, from the same verified rule table as the command-line version.
+
 ```bash
 # What is my deadline? (beneficiary family, last update in Jan/2024)
 python -m cadunico_prazo prazo --ultima-atualizacao 01/2024 --beneficiario

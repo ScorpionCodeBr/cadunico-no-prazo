@@ -21,11 +21,11 @@ of official rules. Version stays **0.1.x** until the ruler is full.
 | D1 | Automated tests: cohort boundary months, leap years, checklist compositions, no-date cases, CLI | done |
 | D2 | CLI with plain-language and JSON output, 100% offline, stdlib only | done |
 | E1 | Trilingual documentation and site (PT/EN/ES) generated from sources | done |
-| E2 | Simple static web version of the calculator and checklist usable in the browser (no server) | open |
+| E2 | Simple static web version of the calculator and checklist usable in the browser (no server) | done |
 | E3 | WhatsApp-style printable one-page summary (PDF-ready HTML) of the family's deadline and checklist | open |
 | E4 | Update protocol: a documented, repeatable procedure to re-verify and refresh the rule tables when the MDS publishes a new edition of the normative instruction | open |
 
-**Current: 11 / 14 = 79% of v1.0.**
+**Current: 12 / 14 = 86% of v1.0.**
 
 ## Post-v1.0 (not counted in the ruler)
 

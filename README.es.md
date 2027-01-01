@@ -19,6 +19,8 @@ En la Acción de Calificación Catastral de 2026, el Ministerio de Desarrollo So
 
 ## Cómo usar
 
+**En el navegador (sin instalar nada, sin servidor):** abra el sitio del proyecto — la calculadora y la lista de documentos del CRAS funcionan enteras en su aparato, desde la misma tabla de reglas verificada de la versión de línea de comandos.
+
 ```bash
 # ¿Cuál es mi plazo? (familia beneficiaria, última actualización en ene/2024)
 python -m cadunico_prazo prazo --ultima-atualizacao 01/2024 --beneficiario

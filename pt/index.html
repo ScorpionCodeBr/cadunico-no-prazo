@@ -27,6 +27,39 @@
 </section>
 <main>
 <p><strong>Nota Técnica — Regras Verificadas, Limites e Arquitetura</strong></p>
+<section class="calculator" aria-label="Calculadora no navegador (sem servidor, nada sai do aparelho)">
+<h2>Calculadora no navegador (sem servidor, nada sai do aparelho)</h2>
+<p class="calc-stamp">Regras em: 2026-12-31</p>
+<form id="calc-form">
+<label>Mês/ano da última atualização <input type="month" id="calc-month" required min="2015-01" max="2030-12"></label>
+<label>Processo da convocação
+<select id="calc-process">
+<option value="revisao">Revisão Cadastral</option>
+<option value="averiguacao">Averiguação Cadastral</option>
+<option value="desconhecido">Não sei</option>
+</select></label>
+<label class="check"><input type="checkbox" id="calc-benef"> A família recebe Bolsa Família, BPC ou Tarifa Social</label>
+<button type="submit">Calcular prazos</button>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+<h3>Lista de documentos para o CRAS</h3>
+<form id="docs-form">
+<label>Crianças/adolescentes <input type="number" id="docs-children" min="0" max="30" value="0"></label>
+<label>Pessoas idosas <input type="number" id="docs-elderly" min="0" max="30" value="0"></label>
+<label class="check"><input type="checkbox" id="docs-single-parent"> Um só adulto responsável pelas crianças</label>
+<label class="check"><input type="checkbox" id="docs-single-person"> Família de uma pessoa só (unipessoal)</label>
+<label class="check"><input type="checkbox" id="docs-guardian"> Quem vai ao CRAS é responsável legal (guardião/curador)</label>
+<label class="check"><input type="checkbox" id="docs-disability"> Há pessoa com deficiência ou BPC na família</label>
+<label class="check"><input type="checkbox" id="docs-informal"> Há trabalho informal na família</label>
+<label class="check"><input type="checkbox" id="docs-indigenous"> Família indígena ou quilombola</label>
+<label class="check"><input type="checkbox" id="docs-street"> Família em situação de rua</label>
+<button type="submit">Montar a lista</button>
+</form>
+<div id="docs-result" aria-live="polite"></div>
+</section>
+<script id="cad-data" type="application/json">{"rulesAsOf": "2026-12-31", "regularisationFrom": "12/01/2026", "aveExclusion": "12/08/2027", "aveFrom": "11/05/2026", "publico16Window": [[2027, 1], [2027, 12]], "sourceIn2": "Instrução Normativa Conjunta SAGICAD/SENARC/SNAS/SNBA/MDS nº 2, de 30/01/2026, Anexo I (edição de agosto/2026), Quadros 2, 6 e 7 — gov.br/MDS", "source24": "Decreto nº 11.016/2022 e Portaria MC nº 810/2022 (atualização do Cadastro Único pelo menos a cada 24 meses); Lei nº 15.077/2024 (convocação de beneficiários entre 18 e 24 meses) — gov.br/MDS", "source48": "Portaria MC nº 810/2022, art. 27, e Instrução Normativa Conjunta nº 2/2026, Anexo I, item 4.16 (exclusão lógica aos 48 meses sem atualização) — gov.br/MDS", "sourceDocs": "Portaria MC nº 810/2022 e Instrução Normativa Conjunta nº 2/2026, Anexo I, 'Orientações Gerais' (item 10); MDS, Perguntas Frequentes, pergunta 75 (documentos para atualização cadastral) — gov.br", "cohorts": [{"publico": 1, "month": null, "block": "09/07/2026", "cancel": "08/10/2026", "blockMayChange": false, "cancelMayChange": false, "exclusionNote": "intervalo: março de 2027 a novembro de 2027 (mês dos 48 meses)"}, {"publico": 2, "month": [2023, 12], "block": "06/08/2026", "cancel": "12/11/2026", "blockMayChange": false, "cancelMayChange": false, "exclusionNote": "dezembro de 2027"}, {"publico": 3, "month": [2024, 1], "block": "10/09/2026", "cancel": "10/12/2026", "blockMayChange": false, "cancelMayChange": false, "exclusionNote": "janeiro de 2028"}, {"publico": 4, "month": [2024, 2], "block": "09/07/2026", "cancel": "08/10/2026", "blockMayChange": false, "cancelMayChange": false, "exclusionNote": "fevereiro de 2028"}, {"publico": 5, "month": [2024, 3], "block": "06/08/2026", "cancel": "12/11/2026", "blockMayChange": false, "cancelMayChange": false, "exclusionNote": "março de 2028"}, {"publico": 6, "month": [2024, 4], "block": "10/09/2026", "cancel": "10/12/2026", "blockMayChange": false, "cancelMayChange": false, "exclusionNote": "abril de 2028"}, {"publico": 7, "month": [2024, 5], "block": "08/10/2026", "cancel": "07/01/2027", "blockMayChange": false, "cancelMayChange": true, "exclusionNote": "maio de 2028"}, {"publico": 8, "month": [2024, 6], "block": "12/11/2026", "cancel": "11/02/2027", "blockMayChange": false, "cancelMayChange": true, "exclusionNote": "junho de 2028"}, {"publico": 9, "month": [2024, 7], "block": "10/12/2026", "cancel": "11/03/2027", "blockMayChange": false, "cancelMayChange": true, "exclusionNote": "julho de 2028"}, {"publico": 10, "month": [2024, 8], "block": "07/01/2027", "cancel": "08/04/2027", "blockMayChange": true, "cancelMayChange": true, "exclusionNote": "agosto de 2028"}, {"publico": 11, "month": [2024, 9], "block": "11/02/2027", "cancel": "06/05/2027", "blockMayChange": true, "cancelMayChange": true, "exclusionNote": "setembro de 2028"}, {"publico": 12, "month": [2024, 10], "block": "11/03/2027", "cancel": "10/06/2027", "blockMayChange": true, "cancelMayChange": true, "exclusionNote": "outubro de 2028"}, {"publico": 13, "month": [2024, 11], "block": "08/04/2027", "cancel": "08/07/2027", "blockMayChange": true, "cancelMayChange": true, "exclusionNote": "novembro de 2028"}, {"publico": 14, "month": [2024, 12], "block": "06/05/2027", "cancel": "12/08/2027", "blockMayChange": true, "cancelMayChange": true, "exclusionNote": "dezembro de 2028"}, {"publico": 15, "month": [2025, 1], "block": "10/06/2027", "cancel": "09/09/2027", "blockMayChange": true, "cancelMayChange": true, "exclusionNote": "janeiro de 2029"}]}</script>
+<script src="../assets/calculator.js" defer></script>
+
 <p>A família perde o benefício, na maioria das vezes, sem má-fé: ela não sabe <strong>qual é o seu prazo</strong> — porque o prazo depende do mês da última atualização e do grupo (&quot;público&quot;) em que ela caiu — nem <strong>quais documentos o CRAS vai pedir</strong>. A informação oficial existe, mas está espalhada por uma instrução normativa de dezenas de páginas, quadros e perguntas frequentes.</p>
 <h2>2. O que esta ferramenta faz</h2>
 <p>O <strong>CadÚnico no Prazo</strong> é um programa gratuito, de código aberto e <strong>100% offline</strong> que transforma as regras públicas oficiais em três respostas simples:</p>

@@ -19,6 +19,8 @@ O **CadÚnico no Prazo** transforma as regras públicas oficiais em respostas di
 
 ## Como usar
 
+**No navegador (sem instalar nada, sem servidor):** abra o site do projeto — a calculadora e a lista de documentos do CRAS rodam inteiras no seu aparelho, a partir da mesma tabela de regras verificada da versão de linha de comando.
+
 ```bash
 # Qual é o meu prazo? (família beneficiária, última atualização em jan/2024)
 python -m cadunico_prazo prazo --ultima-atualizacao 01/2024 --beneficiario

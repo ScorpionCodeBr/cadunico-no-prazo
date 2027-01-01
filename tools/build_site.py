@@ -9,10 +9,140 @@ controlled sources in this repository.
 """
 
 import html
+import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from cadunico_prazo.rules import (  # noqa: E402
+    AVE26_EXCLUSION_DEADLINE,
+    AVE26_REGULARISATION_FROM,
+    PUBLICO_16_WINDOW,
+    REGULARISATION_FROM,
+    REV26_COHORTS,
+    RULES_AS_OF,
+    SOURCE_24_MONTHS,
+    SOURCE_48_MONTHS,
+    SOURCE_DOCS,
+    SOURCE_IN2,
+)
+
+
+def calculator_data():
+    """Rule data for the in-browser calculator, generated from the
+    same rules.py table the Python CLI uses — never a second copy."""
+    return {
+        "rulesAsOf": RULES_AS_OF,
+        "regularisationFrom": REGULARISATION_FROM,
+        "aveExclusion": AVE26_EXCLUSION_DEADLINE,
+        "aveFrom": AVE26_REGULARISATION_FROM,
+        "publico16Window": [list(PUBLICO_16_WINDOW[0]), list(PUBLICO_16_WINDOW[1])],
+        "sourceIn2": SOURCE_IN2,
+        "source24": SOURCE_24_MONTHS,
+        "source48": SOURCE_48_MONTHS,
+        "sourceDocs": SOURCE_DOCS,
+        "cohorts": [
+            {
+                "publico": c.publico,
+                "month": list(c.month) if c.month else None,
+                "block": c.block_deadline,
+                "cancel": c.cancel_deadline,
+                "blockMayChange": c.block_may_change,
+                "cancelMayChange": c.cancel_may_change,
+                "exclusionNote": c.exclusion_note,
+            }
+            for c in REV26_COHORTS
+        ],
+    }
+
+
+CALC_UI = {
+    "pt": dict(
+        heading="Calculadora no navegador (sem servidor, nada sai do aparelho)",
+        month="Mês/ano da última atualização", process="Processo da convocação",
+        revisao="Revisão Cadastral", averiguacao="Averiguação Cadastral",
+        desconhecido="Não sei", benef="A família recebe Bolsa Família, BPC ou Tarifa Social",
+        calc="Calcular prazos", docs_heading="Lista de documentos para o CRAS",
+        children="Crianças/adolescentes", elderly="Pessoas idosas",
+        single_parent="Um só adulto responsável pelas crianças",
+        single_person="Família de uma pessoa só (unipessoal)",
+        guardian="Quem vai ao CRAS é responsável legal (guardião/curador)",
+        disability="Há pessoa com deficiência ou BPC na família",
+        informal="Há trabalho informal na família",
+        indigenous="Família indígena ou quilombola", street="Família em situação de rua",
+        docs_button="Montar a lista", stamp="Regras em",
+    ),
+    "en": dict(
+        heading="Calculator in the browser (no server, nothing leaves the device)",
+        month="Month/year of the last update", process="Summons process",
+        revisao="Cadastral Review", averiguacao="Cadastral Cross-Checking",
+        desconhecido="I don't know", benef="The family receives Bolsa Família, BPC or the Social Tariff",
+        calc="Compute deadlines", docs_heading="Document checklist for the CRAS office",
+        children="Children/adolescents", elderly="Elderly members",
+        single_parent="A single adult responsible for the children",
+        single_person="Single-person family",
+        guardian="The person going to CRAS is a legal guardian/curator",
+        disability="There is a person with a disability or BPC in the family",
+        informal="There is informal work in the family",
+        indigenous="Indigenous or quilombola family", street="Family in a street situation",
+        docs_button="Build the checklist", stamp="Rules as of",
+    ),
+    "es": dict(
+        heading="Calculadora en el navegador (sin servidor, nada sale del aparato)",
+        month="Mes/año de la última actualización", process="Proceso de la convocatoria",
+        revisao="Revisión Catastral", averiguacao="Verificación Catastral",
+        desconhecido="No lo sé", benef="La familia recibe Bolsa Família, BPC o Tarifa Social",
+        calc="Calcular plazos", docs_heading="Lista de documentos para el CRAS",
+        children="Niños/adolescentes", elderly="Personas mayores",
+        single_parent="Un solo adulto responsable de los niños",
+        single_person="Familia de una sola persona (unipersonal)",
+        guardian="Quien va al CRAS es responsable legal (guardián/curador)",
+        disability="Hay persona con discapacidad o BPC en la familia",
+        informal="Hay trabajo informal en la familia",
+        indigenous="Familia indígena o quilombola", street="Familia en situación de calle",
+        docs_button="Armar la lista", stamp="Reglas al",
+    ),
+}
+
+
+def calculator_section(key):
+    u = CALC_UI[key]
+    return f"""<section class="calculator" aria-label="{u['heading']}">
+<h2>{u['heading']}</h2>
+<p class="calc-stamp">{u['stamp']}: {RULES_AS_OF}</p>
+<form id="calc-form">
+<label>{u['month']} <input type="month" id="calc-month" required min="2015-01" max="2030-12"></label>
+<label>{u['process']}
+<select id="calc-process">
+<option value="revisao">{u['revisao']}</option>
+<option value="averiguacao">{u['averiguacao']}</option>
+<option value="desconhecido">{u['desconhecido']}</option>
+</select></label>
+<label class="check"><input type="checkbox" id="calc-benef"> {u['benef']}</label>
+<button type="submit">{u['calc']}</button>
+</form>
+<div id="calc-result" aria-live="polite"></div>
+<h3>{u['docs_heading']}</h3>
+<form id="docs-form">
+<label>{u['children']} <input type="number" id="docs-children" min="0" max="30" value="0"></label>
+<label>{u['elderly']} <input type="number" id="docs-elderly" min="0" max="30" value="0"></label>
+<label class="check"><input type="checkbox" id="docs-single-parent"> {u['single_parent']}</label>
+<label class="check"><input type="checkbox" id="docs-single-person"> {u['single_person']}</label>
+<label class="check"><input type="checkbox" id="docs-guardian"> {u['guardian']}</label>
+<label class="check"><input type="checkbox" id="docs-disability"> {u['disability']}</label>
+<label class="check"><input type="checkbox" id="docs-informal"> {u['informal']}</label>
+<label class="check"><input type="checkbox" id="docs-indigenous"> {u['indigenous']}</label>
+<label class="check"><input type="checkbox" id="docs-street"> {u['street']}</label>
+<button type="submit">{u['docs_button']}</button>
+</form>
+<div id="docs-result" aria-live="polite"></div>
+</section>
+<script id="cad-data" type="application/json">{json.dumps(calculator_data(), ensure_ascii=False)}</script>
+<script src="../assets/calculator.js" defer></script>
+"""
 
 LANGS = {
     "pt": dict(
@@ -169,7 +299,7 @@ def build():
         marker_pt = "\n---\n\n# Parte"
         if marker_pt in paper_body:
             paper_body = paper_body.split(marker_pt)[0]
-        body = f"<p><strong>{cfg['paper_label']}</strong></p>\n" + md_to_html(paper_body)
+        body = f"<p><strong>{cfg['paper_label']}</strong></p>\n" + calculator_section(key) + "\n" + md_to_html(paper_body)
         body += "\n<hr>\n" + md_to_html(manifesto)
         page = TEMPLATE.format(
             html_lang=cfg["html_lang"], brand=cfg["brand"], title=cfg["title"], subtitle=cfg["subtitle"],
