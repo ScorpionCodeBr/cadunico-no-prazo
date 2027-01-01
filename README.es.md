@@ -44,4 +44,4 @@ Código abierto bajo **AGPLv3**. Las reglas y los textos oficiales citados perte
 
 ---
 
-*Lea en [Português](README.pt-BR.md) o [English](README.md). Nota técnica completa: [docs/design.es.md](docs/design.es.md).*
+*Lea en [Português](README.pt-BR.md) o [English](README.md). Nota técnica completa: [docs/design.es.md](docs/design.es.md). Protocolo de actualización de las tablas: [docs/update-protocol.es.md](docs/update-protocol.es.md).*

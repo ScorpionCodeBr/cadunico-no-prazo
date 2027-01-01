@@ -43,7 +43,7 @@ Regras verificadas em **31/12/2026** nas fontes oficiais do MDS (gov.br):
 
 - A ferramenta **não acessa** o Cadastro Único, **não vê** dados de nenhuma família e **não atualiza** cadastro. Ela trabalha só com as regras públicas e com o que a própria família digita, no seu aparelho, sem internet.
 - Ela **não substitui** a convocação oficial (que pode trazer a data exata da família), o aplicativo Cadastro Único, o Disque 121 nem o atendimento no CRAS.
-- As regras são as verificadas na data indicada no programa ("regras em"). Se o MDS publicar nova edição da instrução normativa, os quadros precisam ser atualizados — o código guarda cada data junto da sua fonte justamente para essa conferência ser possível.
+- As regras são as verificadas na data indicada no programa ("regras em"). Se o MDS publicar nova edição da instrução normativa, os quadros precisam ser atualizados — o código guarda cada data junto da sua fonte justamente para essa conferência ser possível. O procedimento repetível dessa reverificação e atualização está documentado em `docs/update-protocol.pt-BR.md`.
 
 ## 6. Arquitetura
 

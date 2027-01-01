@@ -43,7 +43,7 @@ Rules verified on **2026-12-31** in the official MDS sources (gov.br):
 
 - The tool **does not access** the Cadastro Único, **does not see** any family's data and **does not update** any registration. It works only with the public rules and with what the family itself types, on its own device, without internet.
 - It **does not replace** the official summons (which may carry the family's exact date), the Cadastro Único app, the 121 hotline or the CRAS office.
-- The rules are those verified on the date shown by the program ("rules as of"). If the MDS publishes a new edition of the normative instruction, the tables must be updated — the code keeps every date next to its source precisely so that this check is possible.
+- The rules are those verified on the date shown by the program ("rules as of"). If the MDS publishes a new edition of the normative instruction, the tables must be updated — the code keeps every date next to its source precisely so that this check is possible. The repeatable procedure for that re-verification and update is documented in `docs/update-protocol.md`.
 
 ## 6. Architecture
 

@@ -44,4 +44,4 @@ Open source under **AGPLv3**. The cited official rules and texts belong to their
 
 ---
 
-*Read in [Português](README.pt-BR.md) or [Español](README.es.md). Full technical note: [docs/design.md](docs/design.md).*
+*Read in [Português](README.pt-BR.md) or [Español](README.es.md). Full technical note: [docs/design.md](docs/design.md). Rule-table update protocol: [docs/update-protocol.md](docs/update-protocol.md).*

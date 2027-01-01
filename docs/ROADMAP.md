@@ -4,7 +4,7 @@ The ruler counts **only what this project controls**: design, code,
 tests, documentation and the public site ("só nós e código" — only us
 and code). It does **not** count anything that depends on the MDS, on
 municipalities, on families adopting the tool, or on future editions
-of official rules. Version stays **0.1.x** until the ruler is full.
+of official rules. Version stayed **0.1.x** until the ruler was full; at 14/14 the version is **1.0.0**.
 
 ## Sub-milestones
 
@@ -23,9 +23,9 @@ of official rules. Version stays **0.1.x** until the ruler is full.
 | E1 | Trilingual documentation and site (PT/EN/ES) generated from sources | done |
 | E2 | Simple static web version of the calculator and checklist usable in the browser (no server) | done |
 | E3 | WhatsApp-style printable one-page summary (PDF-ready HTML) of the family's deadline and checklist | done |
-| E4 | Update protocol: a documented, repeatable procedure to re-verify and refresh the rule tables when the MDS publishes a new edition of the normative instruction | open |
+| E4 | Update protocol: a documented, repeatable procedure to re-verify and refresh the rule tables when the MDS publishes a new edition of the normative instruction (`docs/update-protocol.md`, PT/EN/ES, with a check log) | done |
 
-**Current: 13 / 14 = 93% of v1.0.**
+**Current: 14 / 14 = 100% of v1.0.**
 
 ## Post-v1.0 (not counted in the ruler)
 

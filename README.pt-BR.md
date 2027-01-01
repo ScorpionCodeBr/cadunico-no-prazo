@@ -44,4 +44,4 @@ Código aberto sob **AGPLv3**. As regras e os textos oficiais citados pertencem 
 
 ---
 
-*Leia em [English](README.md) ou [Español](README.es.md). Nota técnica completa: [docs/design.pt-BR.md](docs/design.pt-BR.md).*
+*Leia em [English](README.md) ou [Español](README.es.md). Nota técnica completa: [docs/design.pt-BR.md](docs/design.pt-BR.md). Protocolo de atualização das tabelas: [docs/update-protocol.pt-BR.md](docs/update-protocol.pt-BR.md).*
