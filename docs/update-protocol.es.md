@@ -131,3 +131,4 @@ el código.
 | 2027-01-01 | Agosto/2026 (4ª edición) | Sin cambio; sello mantenido en 2026-12-31 |
 | 2027-01-01 | Agosto/2026 (4ª edición) | Sin cambio; protocolo E4 documentado en este archivo |
 | 2027-01-01 | Agosto/2026 (4ª edición) | Sin cambio; sello mantenido en 2026-12-31 |
+| 2027-01-02 | Agosto/2026 (4ª edición) | Sin cambio; sello mantenido en 2026-12-31 |

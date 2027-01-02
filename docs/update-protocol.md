@@ -124,3 +124,4 @@ the code.
 | 2027-01-01 | August/2026 (4th edition) | No change; stamp kept at 2026-12-31 |
 | 2027-01-01 | August/2026 (4th edition) | No change; E4 protocol documented in this file |
 | 2027-01-01 | August/2026 (4th edition) | No change; stamp kept at 2026-12-31 |
+| 2027-01-02 | August/2026 (4th edition) | No change; stamp kept at 2026-12-31 |

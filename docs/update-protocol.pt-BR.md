@@ -125,3 +125,4 @@ fonte nova. Diferença que não estiver nessa lista não entra no código.
 | 2027-01-01 | Agosto/2026 (4ª edição) | Sem mudança; carimbo mantido em 2026-12-31 |
 | 2027-01-01 | Agosto/2026 (4ª edição) | Sem mudança; protocolo E4 documentado neste arquivo |
 | 2027-01-01 | Agosto/2026 (4ª edição) | Sem mudança; carimbo mantido em 2026-12-31 |
+| 2027-01-02 | Agosto/2026 (4ª edição) | Sem mudança; carimbo mantido em 2026-12-31 |
