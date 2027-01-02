@@ -130,3 +130,4 @@ el código.
 | 2026-12-31 | Agosto/2026 (4ª edición) | Tabla actualizada de la edición de marzo/2026 a la de agosto/2026 (Cuadro 7) |
 | 2027-01-01 | Agosto/2026 (4ª edición) | Sin cambio; sello mantenido en 2026-12-31 |
 | 2027-01-01 | Agosto/2026 (4ª edición) | Sin cambio; protocolo E4 documentado en este archivo |
+| 2027-01-01 | Agosto/2026 (4ª edición) | Sin cambio; sello mantenido en 2026-12-31 |
